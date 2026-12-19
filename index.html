@@ -1243,7 +1243,8 @@
         try {
           fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           }).catch(() => {});
         } catch (e) {}
@@ -2121,7 +2122,7 @@
           woPrefix: `WO-${new Date().getFullYear()}-`,
           defaultTheme: 'sky',
           strictGate: true,
-          cloudSyncUrl: '',
+          cloudSyncUrl: 'https://script.google.com/macros/s/AKfycbyi5lhe4NmbjIv4fzhT9FeGutTT6abEb8fVnG-xcdxyzmV0325n1banpiIBOAEezdaU/exec',
           departments: [...DEFAULT_DEPTS],
           workOrderTypes: [...DEFAULT_TYPES],
           permitTypes: PERMIT_TYPES.map(x => ({ ...x })),
@@ -2138,7 +2139,9 @@
           const raw = localStorage.getItem(ADMIN_CFG_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            return { ...def, ...parsed };
+            const merged = { ...def, ...parsed };
+            if (!merged.cloudSyncUrl) merged.cloudSyncUrl = 'https://script.google.com/macros/s/AKfycbyi5lhe4NmbjIv4fzhT9FeGutTT6abEb8fVnG-xcdxyzmV0325n1banpiIBOAEezdaU/exec';
+            return merged;
           }
         } catch (e) {}
         return def;
